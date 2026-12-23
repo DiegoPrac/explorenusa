@@ -5,6 +5,7 @@ test('sessions, saved places, ownership, reviews and trips',async({request,playw
  const other=await playwright.request.newContext({baseURL:'http://localhost:3000'})
  const post=(a:string,data:object)=>request.post('/api/'+a,{headers,data})
  expect((await post('save',{pid:1})).status()).toBe(401)
+ expect((await request.delete('/api/register',{headers,data:{}})).status()).toBe(405)
  expect((await reg(request)).status()).toBe(201)
  expect((await reg(other)).status()).toBe(201)
  expect((await post('category',{name:'Hikes'})).status()).toBe(403)

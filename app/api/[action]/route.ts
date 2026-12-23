@@ -18,6 +18,7 @@ const attempts=new Map<string,{expires:number,count:number}>()
 async function route(req:NextRequest,ctx:Context){
  try {
   const {action}=await ctx.params
+  if(req.method==='DELETE'&&!['trips','category','places','save','review'].includes(action))return error('Unsupported method',405)
   const token=digest(req.cookies.get('nusa')?.value??'')
   const session=await db.session.findUnique({where:{token},include:{user:true}})
   const u=session&&session.expires>new Date()&&!session.user.disabled?session.user:null
