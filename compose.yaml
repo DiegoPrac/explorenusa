@@ -1,0 +1,30 @@
+name: explorenusa
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      retries: 20
+      timeout: 4s
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment: &env
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/app
+      APP_ORIGIN: ${APP_ORIGIN}
+      APP_ENV: ${APP_ENV:-production}
+      SEED_DEMO: ${SEED_DEMO:-no}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:

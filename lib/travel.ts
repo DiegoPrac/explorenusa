@@ -1,4 +1,4 @@
-export type Review={uid:number,stars:number,body:string,user:{name:string}}
+export type Review={pid:number,uid:number,stars:number,body:string,user:{name:string}}
 export type Place={id:number,name:string,province:string,category:string,description:string,tip:string,lat:number,lng:number,source:string,photo:number|null,fee:number|null,checked:string|null,facilities:string|null,reviews:Review[],_count:{saves:number}}
 export type Plan={title:string,start:string,end:string,people:number,ride:number,room:number,food:number,extra:number,stops:{id:number,day:number,note:string,minutes:number,entry:number|null}[]}
 export type State={places:Place[],categories:{name:string}[],me:null|{id:number,name:string,email:string,favorite:string,admin:boolean},saved:number[],trips:{id:number,plan:Plan}[],users:{id:number,name:string,disabled:boolean}[]}
