@@ -64,20 +64,3 @@ jobs:
           jar=$(mktemp)
           curl -fsS -c "$jar" -H 'Content-Type: application/json' -H 'X-Nusa: 1' -d "$auth" "$APP_ORIGIN/api/login" -o /dev/null
           curl -fsS -b "$jar" "$APP_ORIGIN/api/catalog" | jq -e '.me.admin and (.places | length == 30)'
-  format:
-    if: github.event_name == 'push' && github.sha == github.event.after && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-      - run: npm ci --ignore-scripts
-      - run: npx --no-install biome format --write --indent-style=space --indent-width=2 --line-width=100 app lib/travel.ts tests prisma/seed.ts scripts/photos.mjs
-      - run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -u app lib/travel.ts tests prisma/seed.ts scripts/photos.mjs
-          git diff --staged --quiet || (git commit -m 'style: format application sources and tests' && git push)
