@@ -31,7 +31,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[768,1024],[390,844],[360,80
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.setViewportSize({width,height})
   await page.goto('/')
-  await expect(page.getByText('Mount Bromo',{exact:true})).toBeVisible()
+  await expect(page.locator('.catalog').first().getByText('Mount Bromo',{exact:true})).toBeVisible()
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
   await page.screenshot({path:'screenshots/'+width+'.jpg',quality:85})
