@@ -1,0 +1,40 @@
+@import "tailwindcss";
+:root{--ink:#123f38;--soft:#e0ece7;--line:#d8dfda}
+body{background:#fbfaf5;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(91%,1250px);margin:auto}
+header,nav,footer,.row,.filters,.search,button{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.between{justify-content:space-between}
+header{padding:20px 0}footer{margin-top:65px;border-top:1px solid var(--line);padding:28px 0}
+button{cursor:pointer;justify-content:center;border-radius:30px;padding:11px 19px;background:var(--ink);color:white;font-weight:600;font-size:.91rem;transition:.16s}
+button:hover{background:#176659;color:white}button:disabled{opacity:.42;cursor:default}
+nav button,.brand,footer button{background:transparent;color:var(--ink)}nav button[aria-current],.light{background:var(--soft);color:var(--ink)}
+.brand{font:bold 26px Georgia;padding:5px}.brand svg{width:31px;height:31px}.mobile{display:none}
+h1,h2,h3,.title{font:normal clamp(32px,4vw,62px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:26px 0 18px;overflow-wrap:anywhere}
+h2{font-size:clamp(28px,3vw,42px)}h3,.title{font-size:27px}
+.hero{position:relative;padding:clamp(28px,6vw,85px);background:linear-gradient(90deg,#071e1dc4,transparent 95%),url(/0.webp) center 54%/cover;color:#fffdf5;border-radius:25px;min-height:390px;display:grid;align-content:center;justify-items:start}
+.hero h1{font-size:clamp(38px,5vw,75px);margin:16px 0 30px}.hero span{position:absolute;right:24px;bottom:20px;font-size:13px;text-shadow:0 1px 4px #000}.hero button,.wish{background:#fffdf6;color:var(--ink)}
+small{font-weight:650;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+p,blockquote{margin:12px 0;overflow-wrap:anywhere;color:#48645c}
+input,select,textarea,.search{border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-width:0;background:white;color:#133e35;font-size:15px}
+label{display:block;font-size:14px;font-weight:600;flex:1 1 135px;min-width:0}
+label input,textarea,label select{margin-top:5px}
+.filters>*{flex:1 1 122px;max-width:100%}.filters .search{flex:2 1 206px;padding:0 10px;flex-wrap:nowrap}.search input{border:0;margin:0;padding-left:0}.filters button{flex:0 0 auto}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin:18px 0 35px}
+article{position:relative}img,.poster,.picture{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:18px;padding:0;overflow:hidden}
+.picture img{transition:transform .4s}.picture:hover img{transform:scale(1.04)}
+.poster{background:#c9dfd5;color:#175247;display:grid;place-content:center;justify-items:center;gap:12px;font:italic 23px Georgia}
+article .wish{position:absolute;right:12px;top:12px;padding:11px}
+article small{display:block;margin-top:14px;color:#427562}
+.title{display:flex;background:none;color:inherit;padding:0;justify-content:space-between;margin:6px 0;width:100%;text-align:left}
+.title:hover{color:#18725a;background:none}article p{font-size:14px;margin:6px 0}
+.vertical{grid-template-columns:1fr}.vertical article{display:grid;grid-template-columns:32% 1fr;gap:20px}.vertical article .wish{left:8px;right:auto;top:8px}
+.row{margin:18px 0}.map,.skeleton{height:410px;border-radius:20px;z-index:0;background:#deebe6}.skeleton{padding:30px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;margin:24px 0;align-items:start}
+aside,fieldset,.account,blockquote{padding:24px;background:#eef3ed;border-radius:18px}
+aside{position:sticky;top:24px}meter{width:100%}
+form{display:grid;gap:15px;margin:18px 0}fieldset{min-width:0}legend{font:bold 20px Georgia}
+.account{max-width:520px;margin:32px auto}.notice{position:fixed;bottom:20px;left:5%;z-index:1001;max-width:90%}
+a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.catalog:not(.vertical){grid-template-columns:repeat(2,minmax(0,1fr))}.mobile{display:flex}nav{display:none}nav.expanded{display:flex;width:100%}.split{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:600px){.catalog:not(.vertical){grid-template-columns:1fr}.filters .search{flex-basis:100%}.hero{min-height:355px}.hero span{font-size:11px}.row button{padding:10px 14px}.vertical .title{font-size:22px}.brand{font-size:23px}.map{height:300px}}
+@media print{header,footer,button,.controls,.notice{display:none!important}.split{display:block}aside{position:static}fieldset{break-inside:avoid}body{background:white}}

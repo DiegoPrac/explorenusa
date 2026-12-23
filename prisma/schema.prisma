@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String
+  password String
+  favorite String @default("")
+  admin Boolean @default(false)
+  disabled Boolean @default(false)
+  sessions Session[]
+  saves Save[]
+  trips Trip[]
+  reviews Review[]
+}
+
+model Session {
+  token String @id
+  uid Int
+  expires DateTime
+  user User @relation(fields:[uid],references:[id],onDelete:Cascade)
+  @@index([expires])
+}
+
+model Category {
+  name String @id
+  places Place[]
+}
+
+model Place {
+  id Int @id @default(autoincrement())
+  name String @unique
+  province String
+  category String
+  group Category @relation(fields:[category],references:[name],onUpdate:Cascade,onDelete:Restrict)
+  description String
+  tip String
+  lat Float
+  lng Float
+  source String
+  photo Int?
+  fee Int?
+  checked String?
+  facilities String?
+  reviews Review[]
+  saves Save[]
+  @@index([province,category])
+}
+
+model Save {
+  uid Int
+  pid Int
+  user User @relation(fields:[uid],references:[id],onDelete:Cascade)
+  place Place @relation(fields:[pid],references:[id],onDelete:Cascade)
+  @@id([uid,pid])
+}
+
+model Review {
+  uid Int
+  pid Int
+  stars Int
+  body String
+  user User @relation(fields:[uid],references:[id],onDelete:Cascade)
+  place Place @relation(fields:[pid],references:[id],onDelete:Cascade)
+  @@id([uid,pid])
+}
+
+model Trip {
+  id Int @id @default(autoincrement())
+  uid Int
+  user User @relation(fields:[uid],references:[id],onDelete:Cascade)
+  plan Json
+  @@index([uid])
+}

@@ -1,22 +1,51 @@
 name: Verify
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: sample
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres@localhost:5432/sample
+      APP_ENV: local
+      SEED_DEMO: "yes"
+      APP_ORIGIN: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - run: echo "DEMO_PASSWORD=$(openssl rand -hex 20)" >> "$GITHUB_ENV"
       - run: npm ci --no-fund --no-audit
-      - run: node scripts/photos.mjs
+      - run: npx prisma generate && npx prisma migrate deploy && npm run seed
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: |
+            screenshots
+            docs/BENCHMARK_RESULTS.md
+            test-results
+          if-no-files-found: ignore
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public
-          git diff --staged --quiet || (git commit -m "assets: resize and attribute Wikimedia travel photography" && git push)
+          git add screenshots/*.jpg 
+          git diff --staged --quiet || (git commit -m "docs: capture verified application output from Linux CI" && git push)
